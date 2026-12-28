@@ -6,6 +6,13 @@ const THEMES: &str = include_str!("../data/themes.tsv");
 const THEME: &str = include_str!("../data/theme.kdl");
 const HALVES: [&str; 2] = ["light", "dark"];
 
+/// Whether it's one of ours, or the hub's.
+fn is_ours(name: &str) -> bool {
+    ["themespace", "themespace-hub"]
+        .iter()
+        .any(|own| HALVES.iter().any(|half| name == format!("{own}-{half}")))
+}
+
 /// What `look.sh` found.
 #[derive(Default)]
 pub struct Found {
@@ -72,7 +79,7 @@ impl Found {
         });
         let mut installed = named(part(4));
         installed.extend(named(text.as_deref().unwrap_or_default()));
-        installed.retain(|name| !HALVES.map(ours).contains(name));
+        installed.retain(|name| !is_ours(name));
         installed.sort_by_key(|name| name.to_lowercase());
         installed.dedup();
         Self {
@@ -92,26 +99,11 @@ impl Found {
             json!({ "others": [], "light": half("light"), "dark": half("dark"), "themes": carried() })
         });
         let hubs = all["themes"].as_array().cloned().unwrap_or_default();
-        // The hub writes its themes there too, one for each mode.
-        let slug = |theme: &Value| {
-            let name = theme["name"].as_str().unwrap_or_default().to_lowercase();
-            let words = name
-                .split(|c: char| !c.is_ascii_alphanumeric())
-                .filter(|word| !word.is_empty());
-            words.collect::<Vec<_>>().join("-")
-        };
-        let slugs: Vec<_> = hubs.iter().map(slug).collect();
-        let is_hubs = |name: &str| {
-            let stem = HALVES
-                .iter()
-                .find_map(|mode| name.strip_suffix(&format!("-{mode}")));
-            self.pick.is_none() && stem.is_some_and(|stem| slugs.iter().any(|slug| slug == stem))
-        };
         let own = |name: &String, note: &str| json!({ "own": name, "name": name, "note": note });
-        let mine = self.installed.iter().filter(|name| !is_hubs(name));
+        let mine = self.installed.iter();
         let built_in = known
             .iter()
-            .filter(|name| !self.installed.contains(name) && !HALVES.map(ours).contains(name));
+            .filter(|name| !self.installed.contains(name) && !is_ours(name));
         let mut themes: Vec<_> = mine.map(|name| own(name, "installed")).collect();
         themes.extend(hubs);
         themes.extend(built_in.map(|name| own(name, "built in")));

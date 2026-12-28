@@ -106,10 +106,12 @@ echo "$*" >>"$HOME/asked"
 [ "$4" = --json ] && echo '{"others":["Zed"],"light":null,"dark":null,"themes":[{"id":"x","name":"From the hub","light":null,"dark":{"background":"#010203","foreground":"#ffffff","surface":"#111111","hover":"#222222","muted":"#888888","accent":"#ff00ff","syntaxString":"#00ff00","syntaxKeyword":"#0000ff","syntaxNumber":"#ff0000"}}]}'
 exit 0
 END
+sed "s/mine {/themespace-hub-dark {/" "$config/themes/mine.kdl" >"$config/themes/themespace-hub-dark.kdl"
 chmod +x "$hub"; echo "$hub" >"$XDG_DATA_HOME/themespace/program"
 menu
 shows "Also changes Zed" || fail "it doesn't say what else changes"
 hides Comfy || fail "the plugin's own themes are there too"
+hides themespace-hub || fail "the hub's own file is there"
 tmux send-keys -l "from the"; sleep 0.5; tmux send-keys Enter; until_so "still open" hides "Enter puts on"
 grep -qx "pick --app zellij x --mode both" "$home/asked" || fail "not asked"
 [ ! -e "$state" ] || fail "the old pick is kept"

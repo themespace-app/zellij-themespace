@@ -9,5 +9,5 @@ The hub carries it built. After a change here:
 ```sh
 rustup target add wasm32-wasip1
 cargo build --release --target wasm32-wasip1
-cp target/wasm32-wasip1/release/themespace-zellij.wasm ../rust/themespace-cli/data/zellij.wasm
+cp target/wasm32-wasip1/release/themespace-zellij.wasm ../data/zellij.wasm
 ```

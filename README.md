@@ -1,13 +1,49 @@
-# ThemeSpace for Zellij
+<a href="https://themespace.app"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/zellij-dark.svg"><img src="docs/readme/zellij-light.svg" width="100%" alt="ThemeSpace for Zellij: pick themes inside Zellij"></picture></a>
 
-A floating pane that lists the themes. Picking one changes Zellij and every app in its group in the
-ThemeSpace hub, whose program does the work: see
-[the spec](../specs/themespace-everywhere/slices/18-in-every-app.md).
+<p>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/license-dark.svg"><img src="docs/readme/license-light.svg" height="22" alt="license: MIT"></picture></a>
+  <a href="https://themespace.app/explore"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/themes-dark.svg"><img src="docs/readme/themes-light.svg" height="22" alt="themes: 447"></picture></a>
+</p>
 
-The hub carries it built. After a change here:
+Press `Alt` `T` in Zellij. A pane lists the themes, and wears the one you're on. Enter puts it on at once.
+
+- **447 themes come with it**, and those you installed and Zellij's own are in the same list. Type to find one.
+- **It follows light and dark mode**, with one theme for each if you like: `Tab` picks for only one of them.
+- **"My own settings"**, last in the list, goes back to what you had.
+
+It works offline, contacts nobody, and needs nothing else installed. It's for Zellij 0.46.
+
+## Install it
 
 ```sh
-rustup target add wasm32-wasip1
-cargo build --release --target wasm32-wasip1
-cp target/wasm32-wasip1/release/themespace-zellij.wasm ../data/zellij.wasm
+curl -fsSLo ~/.config/zellij/themespace.wasm https://github.com/themespace-app/zellij-themespace/raw/main/themespace.wasm
 ```
+
+Then add a key in `~/.config/zellij/config.kdl`, inside `keybinds`:
+
+```kdl
+shared_except "locked" {
+    bind "Alt t" {
+        LaunchOrFocusPlugin "file:~/.config/zellij/themespace.wasm" {
+            floating true
+            move_to_focused_tab true
+        }
+    }
+}
+```
+
+Zellij asks once whether ThemeSpace may do this: press `y`.
+
+## With the ThemeSpace hub
+
+If the [hub](https://github.com/themespace-app/hub) has Zellij, a theme picked here is for every app
+in Zellij's group, and the pane says which. The hub adds this itself, so you don't need to install it too.
+
+## Working on it
+
+`tests/run.sh` tries it in the real Zellij, in a home of its own. The themes are written by
+[core](https://github.com/themespace-app/core): `scripts/themes.sh` writes them again, from the
+commit in `core.txt`. `scripts/build.sh` builds
+`themespace.wasm`, which the hub ships as it is here.
+
+[MIT](LICENSE)

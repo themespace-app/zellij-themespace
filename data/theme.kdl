@@ -1,0 +1,129 @@
+// {{name}} {{mode}} for Zellij 0.40+ · Generated with ThemeSpace 0.1.0
+themes {
+    themespace {
+        text_unselected {
+            base {{foreground|words}}
+            background {{background|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        text_selected {
+            base {{selectionForeground|words}}
+            background {{selection|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        ribbon_unselected {
+            base {{foreground|words}}
+            background {{surface|words}}
+            emphasis_0 {{error|words}}
+            emphasis_1 {{foreground|words}}
+            emphasis_2 {{accent|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        ribbon_selected {
+            base {{accentForeground|words}}
+            background {{accentFill|words}}
+            emphasis_0 {{error|words}}
+            emphasis_1 {{warning|words}}
+            emphasis_2 {{chart5|words}}
+            emphasis_3 {{info|words}}
+        }
+        table_title {
+            base {{accent|words}}
+            background {{background|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        table_cell_selected {
+            base {{selectionForeground|words}}
+            background {{selection|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        table_cell_unselected {
+            base {{foreground|words}}
+            background {{background|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        list_selected {
+            base {{selectionForeground|words}}
+            background {{selection|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        list_unselected {
+            base {{foreground|words}}
+            background {{background|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        frame_selected {
+            base {{accent|words}}
+            background {{background|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{info|words}}
+            emphasis_2 {{success|words}}
+            emphasis_3 {{chart5|words}}
+        }
+        frame_unselected {
+            base {{border|words}}
+            background {{background|words}}
+            emphasis_0 {{muted|words}}
+            emphasis_1 {{muted|words}}
+            emphasis_2 {{muted|words}}
+            emphasis_3 {{muted|words}}
+        }
+        frame_highlight {
+            base {{warning|words}}
+            background {{background|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{warning|words}}
+            emphasis_2 {{warning|words}}
+            emphasis_3 {{warning|words}}
+        }
+        exit_code_success {
+            base {{success|words}}
+            background {{background|words}}
+            emphasis_0 {{info|words}}
+            emphasis_1 {{surface|words}}
+            emphasis_2 {{chart5|words}}
+            emphasis_3 {{accent|words}}
+        }
+        exit_code_error {
+            base {{error|words}}
+            background {{background|words}}
+            emphasis_0 {{warning|words}}
+            emphasis_1 {{surface|words}}
+            emphasis_2 {{chart5|words}}
+            emphasis_3 {{accent|words}}
+        }
+        multiplayer_user_colors {
+            player_1 {{chart1|words}}
+            player_2 {{chart2|words}}
+            player_3 {{chart3|words}}
+            player_4 {{chart4|words}}
+            player_5 {{chart5|words}}
+            player_6 {{info|words}}
+            player_7 {{error|words}}
+            player_8 {{warning|words}}
+            player_9 {{success|words}}
+            player_10 {{accent|words}}
+        }
+    }
+}

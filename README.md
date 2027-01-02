@@ -7,11 +7,17 @@
 
 Press `Alt` `T` in Zellij. A pane lists the themes, and wears the one you're on. Enter puts it on at once.
 
-- **447 themes come with it**, and those you installed and Zellij's own are in the same list. Type to find one.
-- **It follows light and dark mode**, with one theme for each if you like: `Tab` picks for only one of them.
+- **661 themes come with it**, and those you installed and Zellij's own are in the same list. Type to find one.
+- **Tabs** for your favorites, your own, ThemeSpace's, what people share, and collections. `Tab` and
+  `Shift` `Tab` go through them, and `Ctrl` `F` makes a theme a favorite.
+- **More online.** Community has what people publish on [themespace.app](https://themespace.app/explore).
+  `Ctrl` `O` imports themes by their codes or links, and `Ctrl` `X` takes one out of Mine. What you pick, star
+  or import stays, also without internet.
+- **It follows light and dark mode**, with one theme for each if you like: `Ctrl` `L` picks for only one of them.
 - **"My own settings"**, last in the list, goes back to what you had.
 
-It works offline, contacts nobody, and needs nothing else installed. It's for Zellij 0.46.
+It works offline. Only Community and importing contact ThemeSpace. They send what you typed, and need curl.
+Zellij is locked while the list is open, so that its own keys don't get in the way. It's for Zellij 0.46.
 
 ## Install it
 

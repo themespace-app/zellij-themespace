@@ -125,6 +125,8 @@ pick nord; until_so "not put on" colored "136;192;208"
 step "one that was installed, one it came with, and the way back"
 pick mine; until_so "not put on" colored "18;52;86"
 pick "retro-wave"; grep -q '^theme "retro-wave"' "$config/config.kdl" || fail "not put on"
+# Zellij can miss a change that comes right after another.
+until_so "not put on" colored "255;153;0"
 pick "my own"; cmp "$config/config.kdl" "$home/before" || fail "their settings aren't as they were"
 until_so "not back" colored "18;52;86"
 pick dracula; until_so "not put on" colored "189;147;249"
@@ -233,7 +235,7 @@ tmux send-keys -l nord; until_so "the plugin's own is someone's" shows "Nobody h
 key Escape; row_is 2 "Sly"; key Down; tmux send-keys C-f Escape; closed
 
 step "importing"
-menu
+menu; tab 4; until_so "nothing came" shows "Moss"
 key C-o; tmux send-keys -l "not a code"; key Enter; until_so "no reason" shows "That isn't a theme's code or link."
 key C-o; tmux send-keys -l "BCDFG"; key Enter; until_so "no reason" shows "No theme you can open has the code BCDFG."
 grep -qx "/api/plugins/zellij/themes?q=BCDFG" "$home/asked" || fail "not asked"
@@ -241,6 +243,8 @@ printf 'https://themespace.app/themes/kqmx-htzr?x=1\nk7m2-qx9a\n' | tmux load-bu
 key C-o; tmux paste-buffer -p; until_so "not pasted" shows "k7m2-qx9a"; key Enter
 until_so "not in Mine" is_open Mine; until_so "only one came" shows " Moss"; until_so "no Fern" shows " Fern"
 until_so "it doesn't say how to take it out" shows "Ctrl+X remove"
+# A star there leaves it in Mine.
+tab 2; row_is 1 "Moss"; key C-f; key C-f; until_so "no star" shows "★"; tab 4; until_so "not in Mine" is_open Mine
 tmux send-keys -l fern; row_is 2 ""; tmux send-keys Enter; closed
 # The bar has its color for a tab.
 until_so "not put on" colored "160;176;192"
@@ -253,7 +257,7 @@ tab 1; until_so "a favorite is gone" shows "Moss"; until_so "a favorite is gone"
 tab 3; until_so "it doesn't say so" shows "Couldn't reach ThemeSpace. Press Enter"
 key Enter; until_so "it doesn't try again" shows "Couldn't reach ThemeSpace. Press Enter"
 key C-o; tmux send-keys -l "kqmx-htzr"; key Enter; until_so "no reason" shows "Couldn't reach ThemeSpace."
-tab 4; until_so "no Mine" is_open Mine; tmux send-keys -l fern; row_is 1 "● Fern"; row_is 2 ""
+tab 4; until_so "no Mine" is_open Mine; until_so "the other one is gone" shows "Moss"; tmux send-keys -l fern; row_is 1 "● Fern"; row_is 2 ""
 key C-x; until_so "it's still in Mine" hides "Fern"; key Escape; key Escape; closed
 menu; tmux send-keys -l sly; row_is 1 "Sly"; row_is 2 ""; tmux send-keys Enter; closed
 until_so "not put on" grep -q "^            background 16 17 18" "$config/themes/themespace-dark.kdl"

@@ -295,7 +295,8 @@ impl ThemeSpace {
     /// The one in the list with its ID, or this one.
     fn known(&self, theme: Value) -> Value {
         let mut themes = self.themes();
-        let known = themes.find(|known| known["id"] == theme["id"]).cloned();
+        let is_it = |known: &&Value| known["id"].is_string() && known["id"] == theme["id"];
+        let known = themes.find(is_it).cloned();
         known.unwrap_or(theme)
     }
 
@@ -432,6 +433,8 @@ impl ThemeSpace {
     }
 
     fn ask_star(&mut self, theme: Value) {
+        // One that was looked for before it was imported doesn't say it's in Mine.
+        let theme = self.known(theme);
         if theme["own"].is_string() {
             self.said = "Only ThemeSpace's themes can be favorites".to_owned();
         } else if let Some(id) = theme["id"].as_str().map(str::to_owned) {
@@ -451,7 +454,6 @@ impl ThemeSpace {
         let id = theme["id"].as_str().unwrap_or_default().to_owned();
         if !self.starred.remove(&id) {
             self.starred.insert(id);
-            let theme = self.known(theme);
             self.put(theme);
         }
     }

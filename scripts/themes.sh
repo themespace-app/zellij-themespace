@@ -9,6 +9,8 @@ git init -q "$folder/core"
 cd "$folder/core"
 git fetch -q --depth=1 https://github.com/themespace-app/core "$(cat "$here/core.txt")"
 git checkout -q FETCH_HEAD
+# The themes are in a repository of their own.
+git submodule -q update --init --depth=1 data
 npm ci --silent --no-audit --no-fund
 if [ "${1:-}" = --check ]; then
   npm run -s plugin -- zellij "$folder/made/data" >/dev/null
